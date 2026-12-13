@@ -1,120 +1,120 @@
-# Stash
+# Stash: JAV Idol Edition
 
-[![Build](https://github.com/stashapp/stash/actions/workflows/build.yml/badge.svg?branch=develop&event=push)](https://github.com/stashapp/stash/actions/workflows/build.yml)
-[![Docker pulls](https://img.shields.io/docker/pulls/stashapp/stash?logo=docker)](https://hub.docker.com/r/stashapp/stash 'DockerHub')
-[![GitHub Sponsors](https://img.shields.io/github/sponsors/stashapp?logo=github)](https://github.com/sponsors/stashapp)
-[![Open Collective backers](https://img.shields.io/opencollective/backers/stashapp?logo=opencollective)](https://opencollective.com/stashapp)
-[![Go Report Card](https://goreportcard.com/badge/github.com/stashapp/stash)](https://goreportcard.com/report/github.com/stashapp/stash)
-[![Discord](https://img.shields.io/discord/559159668438728723.svg?logo=discord)](https://discord.gg/2TsNFKt)
-[![GitHub release (latest by date)](https://img.shields.io/github/v/release/stashapp/stash?logo=github)](https://github.com/stashapp/stash/releases/latest)
-[![Codeberg Translate](https://img.shields.io/weblate/progress/stash?server=https%3A%2F%2Ftranslate.codeberg.org&logo=weblate)](https://translate.codeberg.org/engage/stash/)
-[![GitHub issues by-label](https://img.shields.io/github/issues-raw/stashapp/stash/bounty?logo=github)](https://github.com/stashapp/stash/labels/bounty)
+A personal fork of [Stash](https://github.com/stashapp/stash), the self-hosted
+web app for organizing a video collection, redesigned around JAV idols and
+releases.
 
-<h3>Stash is a self-hosted webapp written in Go which organizes and serves your diverse content collection, catering to both your SFW and NSFW needs.</h3>
+Everything Stash does still works. This fork changes how it looks and adds a
+few JAV-specific features on top.
 
-![Screenshot of Stash web application interface](docs/readme_assets/demo_image.png)
+## What's different
 
-- Stash gathers information about videos in your collection from the internet, and is extensible through the use of community-built plugins for a large number of content producers and sites.
-- Stash supports a wide variety of both video and image formats.
-- You can tag videos and find them later.
-- Stash provides statistics about performers, tags, studios and more.
+- **Idol directory as the home page.** Cards show the Japanese name with the
+  romaji name under it, plus age, height and cup size. An A–Z bar and
+  Favorite / Cup quick filters sit above the grid.
+- **Idol profile page.** Stat tiles (age, height, cup, measurements, release
+  count) and the idol's top studios and series.
+- **Releases as tall covers.** Release cards show the front of the DVD jacket
+  with the product code (e.g. `MIDA-912`) in bold.
+- **Release page.** Code badge, maker and series links, a grid of frames from
+  across the video that jumps the player there, a "More from" row for the lead
+  idol, and a **CC** button that fetches English subtitles.
+- **Filter bar.** On desktop, list filters are a row of dropdowns above the
+  results instead of a side panel.
+- **Layout.** A dark graphite theme, a floating side menu on desktop and bottom
+  tabs on phones.
+- **Labels.** "Performers" are called Idols and "Groups" are called Series
+  (English only).
 
-You can [watch a SFW demo video](https://vimeo.com/545323354) to see it in action.
+## Installing
 
-For further information see [Support & Resources](#support--resources) section.
+The official Stash downloads and Docker image install the original app, not
+this design, so this version is built from source.
 
-## Installing Stash
+### Requirements
 
-> [!tip]
-Step-by-step instructions are available at [docs.stashapp.cc/installation](https://docs.stashapp.cc/installation/).
+- [Go](https://go.dev/dl/) 1.27 or newer
+- [Node.js](https://nodejs.org/) 20 or newer, with [pnpm](https://pnpm.io/installation)
+- `git`, `make`, a C compiler, and [FFmpeg](https://ffmpeg.org/)
 
-> [!important]
-> **Windows Users**
->
-> As of version 0.27.0, Stash no longer supports _Windows 7, 8, Server 2008 and Server 2012._  
-> At least Windows 10 or Server 2016 is required.
->
-> **macOS Users**
->
-> As of version 0.29.0, Stash requires _macOS 11 Big Sur_ or later.  
-> As of version 0.32.0, Stash requires _macOS 12 Monterey_ or later.  
-> As of version 0.33.0, Stash requires _macOS 13 Ventura_ or later.  
-> Older versions can still be run through Docker.
+On macOS with [Homebrew](https://brew.sh):
 
-<img src="docs/readme_assets/windows_logo.svg" width="100%" height="75"> Windows | <img src="docs/readme_assets/mac_logo.svg" width="100%" height="75"> macOS | <img src="docs/readme_assets/linux_logo.svg" width="100%" height="75"> Linux | <img src="docs/readme_assets/docker_logo.svg" width="100%" height="75"> Docker
-:---:|:---:|:---:|:---:
-[Latest Release](https://github.com/stashapp/stash/releases/latest/download/stash-win.exe) <br /> <sup><sub>[Development Preview](https://github.com/stashapp/stash/releases/download/latest_develop/stash-win.exe)</sub></sup> | [Latest Release](https://github.com/stashapp/stash/releases/latest/download/Stash.app.zip) <br /> <sup><sub>[Development Preview](https://github.com/stashapp/stash/releases/download/latest_develop/Stash.app.zip)</sub></sup> | [Latest Release (amd64)](https://github.com/stashapp/stash/releases/latest/download/stash-linux) <br /> <sup><sub>[Development Preview (amd64)](https://github.com/stashapp/stash/releases/download/latest_develop/stash-linux)</sub></sup> <br /> [More Architectures...](https://github.com/stashapp/stash/releases/latest) | [Instructions](docker/production/README.md) <br /> <sup><sub>[Sample docker-compose.yml](docker/production/docker-compose.yml)</sub></sup>
+```sh
+brew install go node ffmpeg git
+npm install -g pnpm
+```
 
-Download links for other platforms and architectures are available on the [Releases](https://github.com/stashapp/stash/releases) page.
+For Windows and Linux, see the per-platform notes in
+[docs/DEVELOPMENT.md](docs/DEVELOPMENT.md#environment); the build steps below
+are the same.
 
-### First Run
+### Build and run
 
-#### Windows/macOS Users: Security Prompt
+```sh
+git clone https://github.com/ousachea/stash.git
+cd stash
+make pre-ui     # install the web UI's packages
+make generate   # generate GraphQL code
+make ui         # build the web UI
+make build      # build the stash program (includes the UI)
+./stash
+```
 
-On Windows or macOS, running the app might present a security prompt since the application binary isn't yet signed. 
+Then open <http://localhost:9999>. On the first run Stash asks where to keep
+its database and which folders hold your videos, then scans them.
 
-- On Windows, bypass this by clicking "more info" and then the "run anyway" button.
-- On macOS, Control+Click the app, click "Open", and then "Open" again.
+To update later:
 
-#### ffmpeg
+```sh
+git pull
+make pre-ui generate ui build
+```
 
-Stash requires FFmpeg. If you don't have it installed, Stash will prompt you to download a copy during setup. It is recommended that Linux users install `ffmpeg` from their distro's package manager.
+### Docker
 
-## Usage
+`make docker-build` builds an image named `stash/build` from this repository.
+To use it, set `image: stash/build` in
+[docker/production/docker-compose.yml](docker/production/docker-compose.yml)
+in place of `stashapp/stash`. This route hasn't been tested on this fork yet.
 
-### Quickstart Guide
+## Filling in JAV details
 
-Stash is a web-based application. Once the application is running, the interface is available (by default) from `http://localhost:9999`.
+A scan only reads the files. Idols, makers, titles and covers come from
+online scrapers, looked up by the code in each file name.
 
-On first run, Stash will prompt you for some configuration options and media directories to index, called "Scanning" in Stash. After scanning, your media will be available for browsing, curating, editing, and tagging.
+1. In **Settings → Metadata Providers → Available Scrapers → Community
+   (stable)**, install **R18.dev (JAV)**, **fc2db** and **JAVDatabase**.
+2. In **Settings → Tasks → Identify**, add those three as sources (R18.dev
+   first) and run it. Turn on creating missing idols and studios.
+3. For an idol's birthdate, height and measurements, open the idol, choose
+   **Edit**, and scrape with **JAVDatabase**.
 
-Stash can pull metadata (performers, tags, descriptions, studios, and more) directly from many sites through the use of [scrapers](https://github.com/stashapp/stash/blob/develop/ui/v2.5/src/docs/en/Manual/Scraping.md), which integrate directly into Stash. Identifying an entire collection will typically require a mix of multiple sources:
-- The stashapp team maintains [StashDB](https://stashdb.org/), a crowd-sourced repository of scene, studio, and performer information. Connecting it to Stash will allow you to automatically identify much of a typical media collection. It runs on our stash-box software and is primarily focused on mainstream digital scenes and studios. Instructions, invite codes, and more can be found in this guide to [Accessing StashDB](https://guidelines.stashdb.org/docs/faq_getting-started/stashdb/accessing-stashdb/).
-- Several community-managed stash-box databases can also be connected to Stash in a similar manner. Each one serves a slightly different niche and follows their own methodology. A rundown of each stash-box, their differences, and the information you need to sign up can be found in the [Metadata Sources](https://docs.stashapp.cc/metadata-sources/stash-box-instances/) section of the documentation.
-- Many community-maintained scrapers can also be downloaded, installed, and updated from within Stash, allowing you to pull data from a wide range of other websites and databases. They can be found by navigating to `Settings → Metadata Providers → Available Scrapers → Community (stable)`. These can be trickier to use than a stash-box because every scraper works a little differently. For more information, please visit the [CommunityScrapers repository](https://github.com/stashapp/CommunityScrapers).
-- All of the above methods of scraping data into Stash are also covered in more detail in our [Guide to Scraping](https://docs.stashapp.cc/beginner-guides/guide-to-scraping/).
+R18.dev limits how fast it can be queried. If a large Identify run leaves
+some releases blank, run it again on those later.
 
-<sub>[StashDB](http://stashdb.org) is the canonical instance of our open source metadata API, [stash-box](https://github.com/stashapp/stash-box).</sub>
+## English subtitles
 
-## Support & Resources
+The **CC** button on a release page runs the
+[English Subtitles plugin](plugins/english-subtitles/README.md). It finds the
+release's English subtitles on SubtitleCat, saves them next to the video as
+`<video name>.en.srt` and rescans, so the player's CC menu shows them.
 
-Need help or want to get involved? Start with the documentation, then reach out to the community if you need further assistance.
+To install it, copy `plugins/english-subtitles` to
+`~/.stash/plugins/english-subtitles`, then use **Settings → Plugins → Reload
+plugins**. It needs `python3`.
 
-### Documentation
+Subtitle files you get elsewhere also work: name them like the video plus
+`.en.srt` (e.g. `MIDA-912.en.srt`), put them in the same folder and rescan.
 
-- [Official documentation](https://docs.stashapp.cc) - official guides guides and troubleshooting.
-- [In-app manual](https://docs.stashapp.cc/in-app-manual) press <kbd>Shift</kbd> + <kbd>?</kbd> in the app or view the manual online.
-- [FAQ](https://discourse.stashapp.cc/c/support/faq/28) - common questions and answers.
-- [Community wiki](https://discourse.stashapp.cc/tags/c/community-wiki/22/stash) - guides, how-to’s and tips.
-  
-### Community & Discussion
+## Upstream Stash
 
-- [Community forum](https://discourse.stashapp.cc) - community support, feature requests and discussions.
-- [Discord](https://discord.gg/2TsNFKt) - real-time chat and community support.
-- [GitHub discussions](https://github.com/stashapp/stash/discussions) - community support and feature discussions.
-- [Lemmy community](https://discuss.online/c/stashapp) - board-style community space.
+This fork follows [stashapp/stash](https://github.com/stashapp/stash). For
+anything not covered here, the upstream resources apply:
 
-### Community Scrapers & Plugins
+- [Documentation](https://docs.stashapp.cc) and the in-app manual
+  (<kbd>Shift</kbd> + <kbd>?</kbd>)
+- [Scraping guide](https://docs.stashapp.cc/beginner-guides/guide-to-scraping/)
+- [Architecture](docs/ARCHITECTURE.md) and
+  [development setup](docs/DEVELOPMENT.md)
 
-- [Metadata sources](https://docs.stashapp.cc/metadata-sources/)
-- [Plugins](https://docs.stashapp.cc/plugins/)
-- [Themes](https://docs.stashapp.cc/themes/)
-- [Other projects](https://docs.stashapp.cc/other-projects/)
-
-## Architecture
-
-You can find an overview of Stash's architecture in the [ARCHITECTURE.md](docs/ARCHITECTURE.md) document.
-
-## Contributing
-
-We welcome contributions and help from all humans who want to improve the project.
-
-Before contributing, please read the [Contributing](docs/CONTRIBUTING.md) document to understand our guidelines and processes for contributing to the project.
-
-You can learn about setting up a local development environment in the [Development](docs/DEVELOPMENT.md) document. 
-
-## Translation
-
-The widget below shows the current translation status of Stash across all supported languages. If you want to help us translate Stash, you can make an account at [Codeberg Translate](https://translate.codeberg.org/projects/stash/stash/) to contribute to new or existing languages. Thanks!
-
-[![Translation status](https://translate.codeberg.org/widget/stash/stash/multi-auto.svg)](https://translate.codeberg.org/engage/stash/)
+Stash is licensed under the [AGPL-3.0](LICENSE), and so is this fork.
