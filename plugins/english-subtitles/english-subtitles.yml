@@ -1,0 +1,8 @@
+name: English Subtitles
+description: Finds English subtitles on SubtitleCat by the release code and saves them next to the video as name.en.srt.
+version: 1.0
+url: https://www.subtitlecat.com/
+exec:
+  - python3
+  - "{pluginDir}/english_subtitles.py"
+interface: raw
