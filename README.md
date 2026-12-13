@@ -28,10 +28,27 @@ few JAV-specific features on top.
 
 ## Installing
 
-The official Stash downloads and Docker image install the original app, not
-this design, so this version is built from source.
+Download the file for your system from the
+[latest release](https://github.com/ousachea/stash/releases/latest):
 
-### Requirements
+| System | Download | How to run |
+| --- | --- | --- |
+| macOS 13 or newer | [Stash.app.zip](https://github.com/ousachea/stash/releases/latest/download/Stash.app.zip) | Unzip and move Stash to Applications. The app isn't signed: the first time, Control-click it and choose **Open**, or allow it in **System Settings → Privacy & Security → Open Anyway**. |
+| Windows 10 or newer | [stash-win.exe](https://github.com/ousachea/stash/releases/latest/download/stash-win.exe) | Run it. If SmartScreen warns, choose **More info → Run anyway**. |
+| Linux (x86-64) | [stash-linux](https://github.com/ousachea/stash/releases/latest/download/stash-linux) | `chmod +x stash-linux && ./stash-linux` |
+
+ARM Linux and FreeBSD builds are on the same release page. Then open
+<http://localhost:9999>. On the first run Stash asks where to keep its
+database and which folders hold your videos, then scans them. Stash also needs
+[FFmpeg](https://ffmpeg.org/); if it isn't installed, setup offers to download
+it.
+
+The official Stash downloads and Docker image install the original app, not
+this design, so use the links above, or build from source as below.
+
+### Building from source
+
+#### Requirements
 
 - [Go](https://go.dev/dl/) 1.27 or newer
 - [Node.js](https://nodejs.org/) 20 or newer, with [pnpm](https://pnpm.io/installation)
@@ -48,7 +65,7 @@ For Windows and Linux, see the per-platform notes in
 [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md#environment); the build steps below
 are the same.
 
-### Build and run
+#### Build and run
 
 ```sh
 git clone https://github.com/ousachea/stash.git
@@ -60,8 +77,7 @@ make build      # build the stash program (includes the UI)
 ./stash
 ```
 
-Then open <http://localhost:9999>. On the first run Stash asks where to keep
-its database and which folders hold your videos, then scans them.
+Then open <http://localhost:9999>.
 
 To update later:
 
