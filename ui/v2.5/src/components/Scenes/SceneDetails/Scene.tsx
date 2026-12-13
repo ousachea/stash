@@ -43,6 +43,8 @@ import {
   faChevronLeft,
 } from "@fortawesome/free-solid-svg-icons";
 import { isPlayable, objectPath, objectTitle } from "src/core/files";
+import { ScenePreviewGallery } from "./ScenePreviewGallery";
+import { EnglishSubtitlesButton } from "./EnglishSubtitlesButton";
 import { RatingSystem } from "src/components/Shared/Rating/RatingSystem";
 import TextUtils from "src/utils/text";
 import {
@@ -747,6 +749,9 @@ const ScenePage: React.FC<IProps> = PatchComponent("ScenePage", (props) => {
             </span>
             <span className="scene-toolbar-group">
               <span>
+                <EnglishSubtitlesButton scene={scene} onDone={onRefreshScene} />
+              </span>
+              <span>
                 <ExternalPlayerButton scene={scene} />
               </span>
               <span>
@@ -771,6 +776,10 @@ const ScenePage: React.FC<IProps> = PatchComponent("ScenePage", (props) => {
               <span>{renderOperations()}</span>
             </span>
           </div>
+          <ScenePreviewGallery
+            vttPath={scene.paths.vtt ?? undefined}
+            onSelect={setTimestamp}
+          />
         </div>
         {renderTabs()}
       </div>

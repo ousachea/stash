@@ -21,6 +21,8 @@ export type SidebarSectionStates = Record<string, boolean>;
 
 // this needs to correspond to the CSS media query that overlaps the sidebar over content
 const fixedSidebarMediaQuery = "only screen and (max-width: 767px)";
+// from md up the sidebar is shown as a filter bar above the list (see _filter-bar.scss)
+const filterBarMediaQuery = "only screen and (min-width: 768px)";
 
 export const Sidebar: React.FC<
   PropsWithChildren<{
@@ -128,6 +130,15 @@ export const SidebarSection: React.FC<
     }
   }
 
+  // in the filter bar each section is a dropdown: close it on a click elsewhere
+  const ref = React.useRef<HTMLDivElement>(null);
+  const isFilterBar = useMediaQuery(filterBarMediaQuery);
+  const closeSection = useCallback(() => {
+    if (contextState && sectionID)
+      contextState.setSectionOpen(sectionID, false);
+  }, [contextState, sectionID]);
+  useOnOutsideClick(ref, isFilterBar && openState ? closeSection : undefined);
+
   useEffect(() => {
     if (openState && onOpen) {
       onOpen();
@@ -146,6 +157,7 @@ export const SidebarSection: React.FC<
       outsideCollapse={outsideCollapse}
       onOpenChanged={onOpenInternal}
       open={openState}
+      containerRef={ref}
     >
       {children}
     </CollapseButton>

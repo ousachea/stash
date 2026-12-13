@@ -15,6 +15,7 @@ interface IProps {
   outsideCollapse?: React.ReactNode;
   onOpenChanged?: (o: boolean) => void;
   open?: boolean;
+  containerRef?: React.Ref<HTMLDivElement>;
 }
 
 export const CollapseButton: React.FC<React.PropsWithChildren<IProps>> = (
@@ -35,7 +36,7 @@ export const CollapseButton: React.FC<React.PropsWithChildren<IProps>> = (
   }, [props.open]);
 
   return (
-    <div className={props.className}>
+    <div className={props.className} ref={props.containerRef}>
       <div className="collapse-header">
         <Button
           onClick={() => toggleOpen()}

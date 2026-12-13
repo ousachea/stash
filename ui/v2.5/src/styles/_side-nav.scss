@@ -21,21 +21,38 @@ body {
   left: calc(#{$side-nav-width} + 1rem);
 }
 
-// xl and up: the top bar becomes a fixed menu down the left side
+// xl and up: the top bar becomes a floating panel down the left side,
+// inset from the window edges inside the space reserved by --side-nav-width
 @include media-breakpoint-up(xl) {
+  // plain backdrop for the reserved column, so panels parked off-screen
+  // to the left don't show through the gap around the floating menu
+  body::before {
+    background: $body-bg;
+    bottom: 0;
+    content: "";
+    left: 0;
+    position: fixed;
+    top: 0;
+    width: $side-nav-width;
+    z-index: 1029;
+  }
+
   .top-nav.navbar {
     align-items: stretch;
-    border-bottom: none;
-    border-right: 1px solid $border-color;
-    bottom: 0;
+    border: 1px solid $border-color;
+    border-radius: 1rem;
+    bottom: 0.75rem;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
     flex-direction: column;
     flex-wrap: nowrap;
     height: auto;
     justify-content: flex-start;
+    left: 0.75rem;
     overflow-y: auto;
     padding: 1.25rem 0.875rem;
     right: auto;
-    width: $side-nav-width;
+    top: 0.75rem;
+    width: calc(#{$side-nav-width} - 1.5rem);
 
     .navbar-brand {
       margin: 0 0 1.25rem;
@@ -95,20 +112,65 @@ body {
     }
 
     // New button on top, the utility icons in a row along the bottom
+    // footer: New across the top, then the utility icons in one even row
     .navbar-buttons {
-      align-items: center;
-      flex-wrap: wrap;
+      border-top: 1px solid $border-color;
+      display: grid !important; // stylelint-disable-line declaration-no-important
       gap: 0.25rem;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       margin: auto 0 0 !important; // stylelint-disable-line declaration-no-important
       order: 3;
-      padding-top: 1rem;
+      padding-top: 0.75rem;
 
       > .mr-2 {
-        flex: 1 0 100%;
+        grid-column: 1 / -1;
         margin: 0 0 0.5rem !important; // stylelint-disable-line declaration-no-important
 
         .btn {
+          font-weight: 600;
           width: 100%;
+        }
+      }
+
+      > .nav-menu-toggle {
+        display: none;
+      }
+
+      .nav-utility {
+        display: flex;
+        padding: 0;
+
+        &.btn,
+        .btn {
+          align-items: center;
+          border-radius: 0.5rem;
+          color: $muted-gray;
+          display: flex;
+          height: 2.25rem;
+          justify-content: center;
+          margin: 0;
+          padding: 0;
+          width: 100%;
+
+          &:hover {
+            background-color: $secondary-hover;
+            color: $text-color;
+          }
+        }
+
+        &.active .btn {
+          background-color: rgba($primary, 0.18);
+          color: $text-color;
+        }
+
+        // the label doesn't fit an icon row; the button keeps its title tooltip
+        .donate span {
+          display: none !important; // stylelint-disable-line declaration-no-important
+        }
+
+        .donate svg {
+          color: #f06e8c;
+          margin: 0;
         }
       }
     }
