@@ -330,6 +330,9 @@ const SceneCardDetails = React.memo(
   PatchComponent("SceneCard.Details", (props: ISceneCardProps) => {
     return (
       <div className="scene-card__details">
+        {props.scene.code && (
+          <span className="scene-card__code">{props.scene.code}</span>
+        )}
         <span className="scene-card__date">{props.scene.date}</span>
         <span className="file-path extra-scene-info">
           {objectPath(props.scene)}

@@ -27,6 +27,7 @@ import TextUtils from "src/utils/text";
 import { PerformerCardGrid } from "./PerformerCardGrid";
 import { PerformerMergeModal } from "./PerformerMergeDialog";
 import { View } from "../List/views";
+import { IdolQuickBar, isQuickBarCriterion } from "./IdolQuickBar";
 import {
   FilteredListToolbar,
   IItemListOperation,
@@ -657,11 +658,19 @@ export const FilteredPerformerList = PatchComponent(
 
               <FilterTags
                 view={view}
-                criteria={filter.criteria}
+                criteria={
+                  view === View.Performers
+                    ? filter.criteria.filter((c) => !isQuickBarCriterion(c))
+                    : filter.criteria
+                }
                 onEditCriterion={(c) => showEditFilter(c.criterionOption.type)}
                 onRemoveCriterion={removeCriterion}
                 onRemoveAll={clearAllCriteria}
               />
+
+              {view === View.Performers && (
+                <IdolQuickBar filter={filter} setFilter={setFilter} />
+              )}
 
               <div className="pagination-index-container">
                 <Pagination

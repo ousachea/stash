@@ -50,7 +50,7 @@
     font-size: 1rem;
 
     &:hover {
-      background-color: rgba(138, 155, 168, 0.15);
+      background-color: rgba($muted-gray, 0.15);
       cursor: pointer;
     }
   }
@@ -235,7 +235,7 @@ input[type="range"].zoom-slider {
 
       &:hover,
       &:focus-visible {
-        background-color: rgba(138, 155, 168, 0.15);
+        background-color: rgba($muted-gray, 0.15);
       }
 
       .selected-object-label,
@@ -536,7 +536,7 @@ ul.selectable-list {
 
       &:hover,
       &:focus-visible {
-        background-color: rgba(138, 155, 168, 0.15);
+        background-color: rgba($muted-gray, 0.15);
       }
 
       .selected-object-label,
@@ -643,7 +643,7 @@ ul.selectable-list {
 
       &:hover,
       &:focus-visible {
-        background-color: rgba(138, 155, 168, 0.15);
+        background-color: rgba($muted-gray, 0.15);
       }
 
       .selected-object-label,
@@ -735,7 +735,7 @@ ul.selectable-list {
     padding-left: 0.5rem;
 
     &:hover {
-      background-color: rgba(138, 155, 168, 0.15);
+      background-color: rgba($muted-gray, 0.15);
     }
   }
 }
@@ -782,7 +782,7 @@ ul.selectable-list {
     margin: 0;
 
     thead {
-      background-color: #202b33;
+      background-color: $body-bg;
       position: sticky;
       top: 0;
       z-index: 1;
@@ -863,7 +863,7 @@ ul.selectable-list {
   .newline-list.overflowable:hover,
   .comma-list.overflowable:hover {
     background: #28343c;
-    border: 1px solid #414c53;
+    border: 1px solid $border-color;
     box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.28);
     display: block;
     height: auto;
@@ -1169,6 +1169,16 @@ ul.selectable-list {
 .sidebar-pane .filtered-list-toolbar {
   margin-left: 40px;
   margin-right: 40px;
+
+  // the toggle button is only on the left, so phones get the right margin back
+  @include media-breakpoint-down(xs) {
+    gap: 0.375rem;
+    margin-right: 0;
+
+    .search-term-input {
+      flex: 1 1 0;
+    }
+  }
 }
 
 // on very large screens, offset the margins to center the toolbar

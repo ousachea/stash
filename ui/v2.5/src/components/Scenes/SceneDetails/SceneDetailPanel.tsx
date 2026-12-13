@@ -8,6 +8,7 @@ import { PerformerCard } from "src/components/Performers/PerformerCard";
 import { sortPerformers } from "src/core/performers";
 import { DirectorLink } from "src/components/Shared/Link";
 import { CustomFields } from "src/components/Shared/CustomFields";
+import { MoreFromIdol } from "./MoreFromIdol";
 
 interface ISceneDetailProps {
   scene: GQL.SceneDataFragment;
@@ -119,6 +120,7 @@ export const SceneDetailPanel: React.FC<ISceneDetailProps> = (props) => {
           {renderDetails()}
           {renderTags()}
           {renderPerformers()}
+          <MoreFromIdol scene={props.scene} />
           <CustomFields values={props.scene.custom_fields} fullWidth />
         </div>
       </div>

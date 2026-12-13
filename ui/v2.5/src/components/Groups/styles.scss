@@ -1,8 +1,9 @@
 .group-card {
   width: 240px;
 
+  // two series covers per row on phones
   @media (max-width: 576px) {
-    width: 100%;
+    width: calc(50% - 10px);
   }
 
   &.card {

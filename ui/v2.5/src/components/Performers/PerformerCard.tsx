@@ -26,6 +26,7 @@ import { PatchComponent } from "src/patch";
 import { ExternalLinksButton } from "../Shared/ExternalLinksButton";
 import { useConfigurationContext } from "src/hooks/Config";
 import { OCounterButton } from "../Shared/CountButton";
+import { cupSize, idolNames } from "src/utils/idol";
 
 export interface IPerformerCardExtraCriteria {
   scenes?: ModifierCriterion<CriterionValue>[];
@@ -322,12 +323,17 @@ const PerformerCardDetails: React.FC<IPerformerCardProps> = PatchComponent(
       { age, years_old: ageL10String }
     );
 
+    const cup = cupSize(performer.measurements);
+    const stats = [
+      performer.height_cm ? `${performer.height_cm} cm` : undefined,
+      cup ? `${cup} cup` : undefined,
+    ].filter(Boolean);
+
     return (
       <>
-        {age !== 0 ? (
-          <div className="performer-card__age">{ageString}</div>
-        ) : (
-          ""
+        {age !== 0 && <div className="performer-card__age">{ageString}</div>}
+        {stats.length > 0 && (
+          <div className="performer-card__stats">{stats.join(" · ")}</div>
         )}
       </>
     );
@@ -351,13 +357,17 @@ const PerformerCardImage: React.FC<IPerformerCardProps> = PatchComponent(
 const PerformerCardTitle: React.FC<IPerformerCardProps> = PatchComponent(
   "PerformerCard.Title",
   ({ performer }) => {
+    const names = idolNames(performer.name, performer.alias_list);
     return (
       <div>
-        <span className="performer-name">{performer.name}</span>
+        <span className="performer-name">{names.primary}</span>
         {performer.disambiguation && (
           <span className="performer-disambiguation">
             {` (${performer.disambiguation})`}
           </span>
+        )}
+        {names.secondary && (
+          <div className="performer-card__romaji">{names.secondary}</div>
         )}
       </div>
     );

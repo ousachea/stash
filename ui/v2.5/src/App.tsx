@@ -1,5 +1,6 @@
 import React, { Suspense, useEffect, useState } from "react";
 import {
+  Redirect,
   Route,
   Switch,
   useHistory,
@@ -254,7 +255,11 @@ export const App: React.FC = () => {
       <ErrorBoundary>
         <Suspense fallback={<LoadingIndicator />}>
           <Switch>
-            <Route exact path="/" component={FrontPage} />
+            {/* the idol directory is the home page; the old front page stays at /home */}
+            <Route exact path="/">
+              <Redirect to="/performers" />
+            </Route>
+            <Route exact path="/home" component={FrontPage} />
             <Route path="/scenes" component={Scenes} />
             <Route path="/images" component={Images} />
             <Route path="/galleries" component={Galleries} />

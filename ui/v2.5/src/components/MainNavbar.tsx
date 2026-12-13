@@ -161,6 +161,9 @@ const allMenuItems: IMenuItem[] = [
   },
 ];
 
+// shown as tabs in the bottom bar on phones; the rest stay in the menu
+const mobileTabNames = ["performers", "scenes", "studios"];
+
 const newPathsList = allMenuItems
   .filter((item) => item.userCreatable)
   .map((item) => item.href);
@@ -390,6 +393,24 @@ export const MainNavbar: React.FC = () => {
           <Button className="minimal brand-link d-inline-block">Stash</Button>
         </Link>
       </Navbar.Brand>
+
+      <Nav className="mobile-tabs d-flex d-sm-none">
+        {mobileTabNames
+          .map((name) => menuItems.find((item) => item.name === name))
+          .filter((item) => item !== undefined)
+          .map(({ href, icon, message }) => (
+            <NavLink
+              key={href}
+              to={href}
+              className="mobile-tab"
+              activeClassName="active"
+              onClick={handleDismiss}
+            >
+              <Icon icon={icon} />
+              <span>{intl.formatMessage(message)}</span>
+            </NavLink>
+          ))}
+      </Nav>
 
       <Nav className="navbar-buttons flex-row ml-auto order-xl-2">
         {!!newPath && (

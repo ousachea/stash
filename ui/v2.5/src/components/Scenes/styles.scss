@@ -92,12 +92,26 @@
 }
 
 .scene-subheader {
+  align-items: center;
   display: flex;
-  justify-content: space-between;
+  gap: 0.75rem;
   margin-top: 0.5rem;
+
+  .release-code {
+    background: $secondary;
+    border: 1px solid $border-color;
+    border-radius: $border-radius-sm;
+    font-family: $font-family-monospace;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    padding: 0.125rem 0.5rem;
+  }
+
 
   .date {
     color: $text-muted;
+    // keeps resolution on the right as before
+    margin-right: auto;
   }
 
   .resolution {
@@ -207,9 +221,29 @@ textarea.scene-description {
   text-transform: uppercase;
 }
 
+// releases show as tall posters: the right half of a JAV jacket is the front cover
 .scene-card {
   &-preview {
-    aspect-ratio: 16/9;
+    aspect-ratio: 7/10;
+  }
+
+  .scene-card-preview-image {
+    object-position: right center;
+  }
+
+  .scene-card-preview-video {
+    object-position: center;
+  }
+
+  &__code {
+    color: $text-color;
+    font-family: $font-family-monospace;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  &__code + &__date::before {
+    content: " · ";
   }
 
   .scene-group-scene-number {
@@ -283,6 +317,13 @@ textarea.scene-description {
 
   @media (max-width: 576px) {
     width: 100%;
+  }
+
+  // two posters per row on phones
+  &.scene-card {
+    @media (max-width: 576px) {
+      width: calc(50% - 10px);
+    }
   }
 
   &.fileless {
@@ -551,7 +592,7 @@ input[type="range"].blue-slider {
   }
 
   .edit-buttons-container {
-    background-color: #202b33;
+    background-color: $body-bg;
     position: sticky;
     top: 0;
     z-index: 3;
@@ -999,6 +1040,49 @@ input[type="range"].blue-slider {
     .dropdown-item.play-item,
     .dropdown-item.create-new-item {
       display: none;
+    }
+  }
+}
+
+.release-sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin-top: 0.5rem;
+
+  a {
+    color: $text-color;
+    font-weight: 600;
+  }
+
+  a + a {
+    color: rgba($text-color, 0.8);
+  }
+}
+
+.more-from-idol {
+  margin-top: 1rem;
+
+  .more-from-idol-header {
+    align-items: baseline;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .more-from-idol-row {
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+
+    .scene-card {
+      flex: 0 0 auto;
+      margin: 0;
+
+      // the horizontal row keeps a fixed card width on phones too
+      @media (max-width: 576px) {
+        width: 150px;
+      }
     }
   }
 }

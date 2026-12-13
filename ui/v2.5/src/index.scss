@@ -1,7 +1,8 @@
 // variables required by other scss files
 
-// this is calculated from the existing height
-$navbar-height: 48.75px;
+// top bar height below xl; 0 at xl and up, where the menu is a side bar (see styles/side-nav)
+$navbar-height: var(--navbar-height);
+$side-nav-width: var(--side-nav-width);
 
 $sticky-detail-header-height: 50px;
 
@@ -141,16 +142,16 @@ dd {
   .btn-primary:not(:disabled):not(.disabled).active,
   .show > .btn-primary.dropdown-toggle,
   .btn-primary:hover {
-    background: rgba(138, 155, 168, 0.15);
-    background-color: rgba(138, 155, 168, 0.15);
-    border-color: rgba(138, 155, 168, 0.15);
+    background: rgba($muted-gray, 0.15);
+    background-color: rgba($muted-gray, 0.15);
+    border-color: rgba($muted-gray, 0.15);
     box-shadow: unset;
     color: #f5f8fa;
   }
 }
 
 .detail-header {
-  background-color: #192127;
+  background-color: $navbar-bg;
   min-height: 15rem;
   overflow: hidden;
   padding: 1rem;
@@ -268,7 +269,7 @@ dd {
 
   nav {
     align-content: center;
-    border-bottom: solid 2px #192127;
+    border-bottom: solid 2px $navbar-bg;
     display: flex;
     justify-content: center;
     margin: 0;
@@ -281,7 +282,7 @@ dd {
 
   .item-list-header {
     align-content: center;
-    // border-bottom: solid 2px #192127;
+    // border-bottom: solid 2px $navbar-bg;
     display: flex;
     justify-content: center;
     margin: 0;
@@ -467,15 +468,15 @@ dd {
 .input-control,
 .text-input {
   border: 0;
-  box-shadow: 0 0 0 0 rgba(19, 124, 189, 0), 0 0 0 0 rgba(19, 124, 189, 0),
-    0 0 0 0 rgba(19, 124, 189, 0), inset 0 0 0 1px rgba(16, 22, 26, 0.3),
+  box-shadow: 0 0 0 0 rgba($primary, 0), 0 0 0 0 rgba($primary, 0),
+    0 0 0 0 rgba($primary, 0), inset 0 0 0 1px rgba(16, 22, 26, 0.3),
     inset 0 1px 1px rgba(16, 22, 26, 0.4);
   color: $text-color;
 
   &:focus {
     border: 0;
     box-shadow: 0 0 0 1px $primary, 0 0 0 1px $primary,
-      0 0 0 3px rgba(19, 124, 189, 0.3), inset 0 0 0 1px rgba(16, 22, 26, 0.3),
+      0 0 0 3px rgba($primary, 0.3), inset 0 0 0 1px rgba(16, 22, 26, 0.3),
       inset 0 1px 1px rgba(16, 22, 26, 0.4);
     color: $text-color;
   }
@@ -506,7 +507,7 @@ textarea.text-input {
 
 /* stylelint-disable declaration-no-important */
 .border-row {
-  background-color: #414c53;
+  background-color: $border-color;
   height: 1px;
   padding: 0 !important;
 }
@@ -706,8 +707,8 @@ div.dropdown-menu {
 
 .tag-item {
   align-items: center;
-  background-color: $muted-gray;
-  color: $dark-text;
+  background-color: $secondary-hover;
+  color: $text-color;
   display: inline-flex;
   font-size: 12px;
   font-weight: 400;
@@ -1501,3 +1502,6 @@ h3 .TruncatedText {
     pointer-events: auto;
   }
 }
+
+// last, so it overrides the top-nav rules above
+@import "styles/side-nav";

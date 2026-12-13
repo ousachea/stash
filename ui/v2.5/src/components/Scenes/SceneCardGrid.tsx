@@ -17,7 +17,8 @@ interface ISceneCardGrid {
   fromGroupId?: string;
 }
 
-const zoomWidths = [280, 340, 480, 640];
+// portrait cover cards, so narrower than the 16:9 defaults
+const zoomWidths = [180, 220, 280, 360];
 
 export const SceneCardGrid: React.FC<ISceneCardGrid> = PatchComponent(
   "SceneCardGrid",

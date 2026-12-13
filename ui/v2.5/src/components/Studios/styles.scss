@@ -7,6 +7,21 @@
 }
 
 .studio-card {
+  // maker logos sit on a framed panel, like a label shelf
+  .studio-card-image {
+    aspect-ratio: 16/9;
+    background: $secondary;
+    object-fit: contain;
+    padding: 1.25rem;
+    width: 100%;
+
+    // same frame size as a real logo, just a faint icon inside
+    &[src$="default=true"] {
+      opacity: 0.3;
+      padding: 2.5rem;
+    }
+  }
+
   button.btn.favorite-button {
     padding: 0;
     position: absolute;

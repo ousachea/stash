@@ -110,3 +110,27 @@ query FindScenesForSelect(
     }
   }
 }
+
+# studios and series (groups) of one performer's scenes, for the idol breakdown
+query FindPerformerSceneSources($performer_id: ID!) {
+  findScenes(
+    filter: { per_page: -1 }
+    scene_filter: {
+      performers: { value: [$performer_id], modifier: INCLUDES }
+    }
+  ) {
+    scenes {
+      id
+      studio {
+        id
+        name
+      }
+      groups {
+        group {
+          id
+          name
+        }
+      }
+    }
+  }
+}

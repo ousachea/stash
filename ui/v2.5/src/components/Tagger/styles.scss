@@ -42,7 +42,7 @@
 }
 
 .search-item {
-  background-color: #495b68;
+  background-color: $secondary-hover;
   border-radius: 3px;
   padding: 1rem;
 
@@ -84,7 +84,7 @@
 
     // stylelint-disable-next-line selector-class-pattern
     &-active .react-select__control {
-      background-color: #137cbd;
+      background-color: $primary;
     }
   }
 
@@ -302,7 +302,7 @@
   }
 
   &-performer {
-    background-color: #495b68;
+    background-color: $secondary-hover;
     border-radius: 3px;
     display: flex;
     margin: 1rem;
@@ -409,7 +409,7 @@
 
   &-studio,
   &-tag {
-    background-color: #495b68;
+    background-color: $secondary-hover;
     border-radius: 3px;
     display: flex;
     margin: 1rem;
@@ -424,7 +424,7 @@
       padding: 0;
 
       img {
-        background-color: #495b68;
+        background-color: $secondary-hover;
         max-height: 150px;
         object-fit: contain;
         vertical-align: middle;
@@ -507,12 +507,12 @@ li:not(.active) {
 }
 
 li.active .optional-field.missing .optional-field-content {
-  color: #bfccd6;
+  color: $muted-gray;
 }
 
 li.active .optional-field.excluded .optional-field-content,
 li.active .optional-field.excluded .scene-link {
-  color: #bfccd6;
+  color: $muted-gray;
   text-decoration: line-through;
 
   img {

@@ -50,6 +50,8 @@ import { PatchComponent } from "src/patch";
 import { ILightboxImage } from "src/hooks/Lightbox/types";
 import { goBackOrReplace } from "src/utils/history";
 import { OCounterButton } from "src/components/Shared/CountButton";
+import { idolNames } from "src/utils/idol";
+import { IdolProfile } from "./IdolProfile";
 
 interface IProps {
   performer: GQL.PerformerDataFragment;
@@ -406,6 +408,8 @@ const PerformerPage: React.FC<IProps> = PatchComponent(
         />
       );
 
+    const names = idolNames(performer.name, performer.alias_list);
+
     const headerClassName = cx("detail-header", {
       edit: isEditing,
       collapsed,
@@ -434,7 +438,7 @@ const PerformerPage: React.FC<IProps> = PatchComponent(
             <div className="row">
               <div className="performer-head col">
                 <DetailTitle
-                  name={performer.name}
+                  name={names.primary}
                   disambiguation={performer.disambiguation ?? undefined}
                   classNamePrefix="performer"
                 >
@@ -452,7 +456,14 @@ const PerformerPage: React.FC<IProps> = PatchComponent(
                     <ExternalLinkButtons urls={performer.urls ?? undefined} />
                   </span>
                 </DetailTitle>
-                <AliasList aliases={performer.alias_list} />
+                {names.secondary && (
+                  <div className="idol-romaji">{names.secondary}</div>
+                )}
+                <AliasList
+                  aliases={performer.alias_list.filter(
+                    (a) => a !== names.primary && a !== names.secondary
+                  )}
+                />
                 <div className="quality-group">
                   <RatingSystem
                     value={performer.rating100}
@@ -464,6 +475,7 @@ const PerformerPage: React.FC<IProps> = PatchComponent(
                     <OCounterButton value={performer.o_counter} />
                   )}
                 </div>
+                {!isEditing && <IdolProfile performer={performer} />}
                 {!isEditing && (
                   <PerformerDetailsPanel
                     performer={performer}

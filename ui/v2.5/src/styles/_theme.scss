@@ -1,44 +1,169 @@
-/* Blueprint dark theme */
+/* Graphite dark theme: neutral surfaces, one indigo accent */
 
-$secondary: #394b59;
-$muted-gray: #bfccd6;
-$success: #0f9960;
-$warning: #d9822b;
-$danger: #db3737;
+$primary: #5a63e0;
+$secondary: #2a2e37;
+$secondary-hover: #353a45;
+$muted-gray: #9ba3af;
+$success: #1f9d6b;
+$warning: #d98a2b;
+$danger: #e0484d;
 
 $theme-colors: (
-  primary: #137cbd,
+  primary: $primary,
   secondary: $secondary,
   success: $success,
   warning: $warning,
   danger: $danger,
-  dark: #394b59,
+  dark: #14161b,
 );
 
-$body-bg: #202b33;
+$body-bg: #0f1115;
+$navbar-bg: #14161b;
+$card-bg: #181b21;
+$border-color: #262a32;
 $text-muted: $muted-gray;
-$link-color: #48aff0;
-$link-hover-color: $link-color;
-$text-color: #f5f8fa;
+$link-color: #8f98ff;
+$link-hover-color: #b3b9ff;
+$text-color: #e9ebef;
 $pre-color: $text-color;
-$navbar-dark-color: rgb(245, 248, 250);
+$navbar-dark-color: rgba($text-color, 0.72);
+$navbar-dark-hover-color: $text-color;
+$navbar-dark-active-color: $text-color;
 $popover-bg: $secondary;
-$dark-text: #182026;
-$textfield-bg: rgba(16, 22, 26, 0.3);
-$card-bg: #30404d;
-$card-cap-bg: rgba(#000, 0.03);
+$dark-text: #14161b;
+$textfield-bg: #14161b;
+$card-cap-bg: rgba(#fff, 0.02);
+
+$font-family-sans-serif: system-ui, -apple-system, "Segoe UI", Roboto,
+  "Helvetica Neue", Arial, sans-serif;
+$headings-font-weight: 600;
+$border-radius: 0.5rem;
+$border-radius-sm: 0.375rem;
+$border-radius-lg: 0.75rem;
+$input-bg: $textfield-bg;
+$input-border-color: $border-color;
+$input-color: $text-color;
+$input-focus-bg: $textfield-bg;
+$input-focus-color: $text-color;
+$input-focus-border-color: $primary;
+$input-btn-focus-color: rgba($primary, 0.35);
+$custom-select-bg: $textfield-bg;
+$custom-select-color: $text-color;
+$custom-select-border-color: $border-color;
+$dropdown-bg: $secondary;
+$dropdown-border-color: $border-color;
+$dropdown-link-color: $text-color;
+$dropdown-link-hover-color: $text-color;
+$dropdown-link-hover-bg: $secondary-hover;
+$modal-content-border-color: $border-color;
+$modal-header-border-color: $border-color;
+$modal-footer-border-color: $border-color;
+$modal-backdrop-opacity: 0.7;
+$list-group-bg: $card-bg;
+$list-group-border-color: $border-color;
+$hr-border-color: $border-color;
+$table-border-color: $border-color;
 
 @import "bootstrap/scss/bootstrap";
 
 $red1: #a82a2a;
 $orange1: #a66321;
 $sepia1: #63411e;
-$dark-gray2: #202b33;
-$dark-gray5: #394b59;
+$dark-gray2: $body-bg;
+$dark-gray5: $secondary;
+
+body {
+  letter-spacing: 0.005em;
+}
+
+// navbar: slim, translucent, separated by a hairline instead of a slab of color
+.top-nav.bg-dark {
+  backdrop-filter: saturate(140%) blur(12px);
+  // bootstrap sets .bg-dark with !important
+  // stylelint-disable-next-line declaration-no-important
+  background-color: rgba($navbar-bg, 0.88) !important;
+  border-bottom: 1px solid $border-color;
+
+  @include media-breakpoint-down(xs) {
+    border-bottom: none;
+    border-top: 1px solid $border-color;
+  }
+
+  .nav-link.active .btn,
+  .btn.active.minimal:not(.disabled) {
+    background-color: rgba($primary, 0.18);
+    color: $text-color;
+  }
+}
+
+.btn {
+  font-weight: 500;
+  transition: background-color 0.15s ease, border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.btn-secondary {
+  border-color: $border-color;
+
+  &:hover:not(:disabled) {
+    background-color: $secondary-hover;
+    border-color: $secondary-hover;
+  }
+}
+
+.form-control,
+.custom-select {
+  border: 1px solid $border-color;
+
+  &::placeholder {
+    color: rgba($muted-gray, 0.7);
+  }
+}
+
+// cards: flat surface + hairline border, gentle lift on hover
+.card {
+  border: 1px solid $border-color;
+  border-radius: $border-radius-lg;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.grid-card:hover {
+  border-color: rgba($primary, 0.55);
+  transform: translateY(-2px);
+
+  @media (prefers-reduced-motion: reduce) {
+    transform: none;
+  }
+}
+
+.dropdown-menu {
+  box-shadow: 0 12px 32px rgba(#000, 0.45);
+  padding: 0.25rem;
+
+  .dropdown-item {
+    border-radius: $border-radius-sm;
+  }
+}
+
+.modal-content {
+  border-radius: $border-radius-lg;
+  box-shadow: 0 24px 64px rgba(#000, 0.55);
+  overflow: hidden;
+}
+
+.badge-secondary {
+  background-color: $secondary-hover;
+  color: $text-color;
+}
+
+:focus-visible {
+  outline: 2px solid $link-color;
+  outline-offset: 2px;
+}
 
 .btn.active:not(.disabled),
 .btn.active.minimal:not(.disabled) {
-  background-color: rgba(138, 155, 168, 0.3);
+  background-color: rgba($muted-gray, 0.3);
   color: $text-color;
 }
 
@@ -55,12 +180,12 @@ button.minimal {
   }
 
   &:hover:not(:disabled) {
-    background: rgba(138, 155, 168, 0.15);
+    background: rgba($muted-gray, 0.15);
     color: $text-color;
   }
 
   &:active:not(:disabled) {
-    background: rgba(138, 155, 168, 0.3);
+    background: rgba($muted-gray, 0.3);
     color: $text-color;
   }
 }
@@ -117,7 +242,7 @@ hr {
 
   thead {
     th {
-      border-bottom: 1px solid #414c53;
+      border-bottom: 1px solid $border-color;
       border-right: none;
       border-top: none;
     }
@@ -125,7 +250,7 @@ hr {
 
   td {
     border: none;
-    border-color: #414c53;
+    border-color: $border-color;
     padding: 0.25rem 0.75rem;
   }
 }
@@ -135,7 +260,6 @@ hr {
 }
 
 .card {
-  border: none;
   margin: 5px;
   overflow: hidden;
 }
@@ -187,4 +311,18 @@ hr {
   &-content {
     background-color: transparent;
   }
+}
+
+// Stash marks its stand-in pictures with default=true; show them small and faint
+// so a library without studio logos or tag images doesn't fill up with icons.
+.tag-card .tag-card-image[src$="default=true"],
+.group-card .group-card-image[src$="default=true"] {
+  height: 110px;
+  opacity: 0.25;
+  padding: 1.75rem;
+}
+
+.detail-header-image img[src$="default=true"] {
+  max-height: 96px;
+  opacity: 0.25;
 }

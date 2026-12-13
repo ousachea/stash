@@ -295,7 +295,7 @@ button.collapse-button {
   }
 
   .progress-indicator {
-    background-color: #137cbd;
+    background-color: $primary;
     height: 5px;
   }
 
@@ -430,7 +430,7 @@ button.collapse-button {
 
   &.unset {
     .label {
-      color: #bfccd6;
+      color: $muted-gray;
       text-decoration: line-through;
     }
   }
@@ -536,7 +536,7 @@ div.react-datepicker {
     }
 
     &:hover {
-      background: rgba(138, 155, 168, 0.15);
+      background: rgba($muted-gray, 0.15);
     }
   }
 
@@ -545,7 +545,7 @@ div.react-datepicker {
     color: $text-color;
 
     ul.react-datepicker__time-list li.react-datepicker__time-list-item:hover {
-      background-color: rgba(138, 155, 168, 0.15);
+      background-color: rgba($muted-gray, 0.15);
     }
   }
 
@@ -719,7 +719,7 @@ button.btn.favorite-button {
   border-radius: 5px;
 
   &:hover {
-    background: rgba(138, 155, 168, 0.15);
+    background: rgba($muted-gray, 0.15);
     color: #f5f8fa;
   }
 
@@ -1233,7 +1233,7 @@ input[type="range"].double-range-slider-max {
       transition: background-color 0.2s;
 
       &:hover {
-        background-color: rgba(138, 155, 168, 0.1);
+        background-color: rgba($muted-gray, 0.1);
       }
 
       &.selected {

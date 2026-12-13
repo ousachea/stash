@@ -8,7 +8,7 @@ import React, {
   useLayoutEffect,
 } from "react";
 import { FormattedMessage, useIntl } from "react-intl";
-import { useHistory, RouteComponentProps } from "react-router-dom";
+import { Link, useHistory, RouteComponentProps } from "react-router-dom";
 import { Helmet } from "react-helmet";
 import * as GQL from "src/core/generated-graphql";
 import {
@@ -709,6 +709,7 @@ const ScenePage: React.FC<IProps> = PatchComponent("ScenePage", (props) => {
           </div>
 
           <div className="scene-subheader">
+            {scene.code && <span className="release-code">{scene.code}</span>}
             <span className="date" data-value={scene.date}>
               {!!scene.date && <FormattedDate value={scene.date} />}
             </span>
@@ -718,6 +719,22 @@ const ScenePage: React.FC<IProps> = PatchComponent("ScenePage", (props) => {
               frameRate={file?.frame_rate}
             />
           </div>
+
+          {(scene.studio || scene.groups.length > 0) && (
+            <div className="release-sources">
+              {scene.studio && (
+                <Link to={`/studios/${scene.studio.id}`}>
+                  {scene.studio.name}
+                </Link>
+              )}
+              {scene.groups.map((g) => (
+                <Link key={g.group.id} to={`/groups/${g.group.id}`}>
+                  {g.group.name}
+                  {g.scene_index ? ` #${g.scene_index}` : ""}
+                </Link>
+              ))}
+            </div>
+          )}
 
           <div className="scene-toolbar">
             <span className="scene-toolbar-group">
